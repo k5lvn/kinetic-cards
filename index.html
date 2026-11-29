@@ -52,9 +52,9 @@
 </div>
 <div id="shortcutSteps" hidden><p id="shortcutText"></p><a id="shortcutLink" target="_blank" rel="noopener">Open Kinetic Cards</a></div>
 <form method="dialog"><button>Close</button></form>
-</dialog><footer>KINETIC CARDS</footer><button type="button" class="owner-lock" id="lockOwner">Lock my cards</button></main><main class="owner-gate" id="ownerGate"><header>KINETIC <b>CARDS</b></header>
-<h1 id="gateTitle">Owner access</h1><form id="unlock"><label for="ownerCode">Private owner code</label>
+</dialog><footer>KINETIC CARDS</footer><button type="button" class="owner-lock" id="setupPasskey" hidden>Set up Face ID</button><p id="setupStatus" role="status"></p><button type="button" class="owner-lock" id="lockOwner">Lock my cards</button></main><main class="owner-gate" id="ownerGate"><header>KINETIC <b>CARDS</b></header>
+<h1 id="gateTitle">Owner access</h1><button type="button" id="unlockPasskey" hidden>Unlock with Face ID</button><form id="unlock"><label for="ownerCode">Private owner code</label>
 <input id="ownerCode" type="password" autocomplete="current-password" required spellcheck="false" autocapitalize="none">
-<label><input type="checkbox" id="remember" checked>Remember this device</label>
+<label id="rememberLabel"><input type="checkbox" id="remember">Remember this device</label>
 <button type="submit">Unlock my cards</button></form><p id="gateStatus" role="status"></p>
 <noscript>Turn on JavaScript to open Kinetic Cards.</noscript></main><script src="/save-card.js"></script><script src="/glass.js"></script><script type="module" src="/owner-entry.js"></script></body></html>
