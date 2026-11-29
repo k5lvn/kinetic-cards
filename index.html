@@ -88,6 +88,11 @@ button.primary.share-main,.review-action.secondary-action,#customerReview summar
 .save-pill small{margin-left:.6em;color:inherit}
 #shortcutLink{color:#aee6ff;overflow-wrap:anywhere}
 #shortcutSteps{line-height:1.45}
+.home-heading:has(#appleSaveNotice:not([hidden])){flex-wrap:wrap}
+#appleSaveNotice{flex-basis:100%;color:#e2efff;font-size:1rem;line-height:1.4}
+#appleSaveNotice p{margin:.25em 0}
+#appleSaveFallback summary{cursor:pointer;color:#b2dcff;font-size:.9rem}
+#manualShortcut{width:100%;font-size:1rem}
 #installHelp form{text-align:right}
 #installHelp form button{min-height:44px;padding:8px 16px}
 @media (max-width:540px), (orientation:landscape) and (max-height:500px) and (max-width:950px){
@@ -142,26 +147,23 @@ button.primary.share-main,.review-action.secondary-action,#customerReview summar
 <details id="customerReview" style="margin-top:20px"><summary><span class="review-mark" aria-hidden="true">G<svg viewBox="0 0 20 20" width="11" height="11" fill="currentColor"><path d="m10 1.5 2.5 5.2 5.8.8-4.2 4.1 1 5.8L10 14.7l-5.1 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></span>Leave a Google review</summary><div class="qr"><img id="customerQR" width="224" height="224" alt=""></div><a id="customerReviewLink" class="btn" target="_blank" rel="noopener noreferrer">Open Google review</a></details>
 </div>
 <a class="btn customer-back secondary-action" href="#customers">Back to Our Customers</a>
-</section><dialog id="installHelp" aria-labelledby="installTitle">
+</section><aside id="appleSaveNotice" hidden aria-label="Home Screen shortcut">
+ <p id="appleSaveMessage" role="status"></p>
+ <details id="appleSaveFallback"><summary>Can’t find the browser option?</summary>
+  <p>Copy this link and open it in Safari. In Safari’s page menu, tap the square with the up arrow. If Add to Home Screen is missing, scroll to Edit Actions.</p>
+  <button id="copyShortcut" type="button">Copy Kinetic Cards link</button>
+  <p id="copyShortcutStatus" role="status"></p>
+  <input id="manualShortcut" aria-label="Kinetic Cards link to copy" readonly hidden>
+ </details>
+</aside>
+<dialog id="installHelp" aria-labelledby="installTitle">
 <h2 id="installTitle">Save Kinetic Cards</h2>
-<p id="appleSaveHint" hidden></p>
-<div class="save-options" id="saveChoices">
+<div class="save-options">
  <button class="save-pill" type="button" id="saveShortcut">Add to Home Screen</button>
  <button class="save-pill" type="button" id="saveWallet" hidden></button>
 </div>
-<section id="appleShortcutHelp" hidden>
- <ol id="appleBrowserSteps">
-  <li id="appleShareStep"></li>
-  <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
-  <li>Confirm the name Kinetic Cards and tap <strong>Add</strong>.</li>
- </ol>
- <p id="appleMissingAction"></p>
- <button class="save-pill" id="copyShortcut" type="button">Copy Kinetic Cards link</button>
- <p id="copyShortcutStatus" role="status"></p>
- <input id="manualShortcut" aria-label="Kinetic Cards link to copy" readonly hidden>
-</section>
 <div id="shortcutSteps" hidden><p id="shortcutText"></p><a id="shortcutLink" target="_blank" rel="noopener">Open Kinetic Cards</a></div>
-<form method="dialog"><button>Done</button></form>
+<form method="dialog"><button>Close</button></form>
 </dialog><footer>KINETIC CARDS</footer></main><script>const data=[{name:'Lakeland Developments',tag:'Property • Plumbing • Bathrooms',url:'https://lakelanddevelopments.uk',"logo":"ld.webp","accent":"#83d9ff","review":"https://g.page/r/CVe6hwJu_nqREBM/review","qr":"ld-review.svg"},{name:'Digital Kinetics',tag:'Web design & development',url:'https://digitalkinetics.uk',"logo":"dk.webp","accent":"#77a8ff","review":"https://g.page/r/CeR1rHngBNdaEBM/review","qr":"dk-review.svg"},{name:'Lakeland Touring',tag:'Caravan hire • Self-tow or delivered',url:'https://lakelandtouring.uk/',"logo":"lt.webp","accent":"#f0c785","review":"https://g.page/r/Cd8oCxTgn5yTEBM/review","qr":"lt-review.svg"}];const contact=[
  {phone:'+441228307053',email:'LakelandDevelopments@Worx365Group.uk',id:'lakeland-developments'},
  {phone:'+441228307853',email:'DigitalKinetics@Worx365Group.uk',id:'digital-kinetics'},
@@ -371,12 +373,11 @@ const isAndroid=/Android/i.test(navigator.userAgent);
 const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const shortcutUrl=new URL('/',location.origin);
 let walletUrl;
-const appleHint=document.getElementById('appleSaveHint');
-const appleHelp=document.getElementById('appleShortcutHelp');
-const saveChoices=document.getElementById('saveChoices');
+const appleNotice=document.getElementById('appleSaveNotice');
+const appleFallback=document.getElementById('appleSaveFallback');
 const copyShortcutStatus=document.getElementById('copyShortcutStatus');
 const manualShortcut=document.getElementById('manualShortcut');
-let useBrowserLink=false;
+let noticeTimer;
 
 function openShortcutHome(){
  if(location.href!==shortcutUrl.href){
@@ -386,30 +387,44 @@ function openShortcutHome(){
  document.title='Kinetic Cards';
 }
 
+function showAppleSaveNotice(){
+ if(saveDialog.open)saveDialog.close();
+ const installed=isStandalone();
+ const message=document.getElementById('appleSaveMessage');
+ appleFallback.hidden=installed;
+ appleFallback.open=false;
+ manualShortcut.hidden=true;
+ copyShortcutStatus.textContent='';
+ if(installed){
+   message.textContent='You’re using the Home Screen version of Kinetic Cards.';
+ }else{
+   const chrome=/CriOS\//.test(navigator.userAgent);
+   const toolbar=chrome?'beside Chrome’s address bar':'in the browser toolbar or page menu';
+   message.textContent='Tap the square with the up arrow '+toolbar+', choose Add to Home Screen, then tap Add.';
+   try{openShortcutHome()}catch{
+     message.textContent='Open the Kinetic Cards link in Safari to add its icon.';
+     appleFallback.open=true;
+   }
+ }
+ if(activeCustomer)document.getElementById('customerName').after(appleNotice);
+ else document.querySelector('.home-heading').append(appleNotice);
+ appleNotice.hidden=false;
+ clearTimeout(noticeTimer);
+ noticeTimer=setTimeout(()=>{
+   if(!appleFallback.open&&!appleNotice.contains(document.activeElement))appleNotice.hidden=true;
+ },25000);
+}
+window.addEventListener('pagehide',()=>{appleNotice.hidden=true;clearTimeout(noticeTimer)});
+
 function openSaveOptions(){
  const item=activeCustomer||data[i];
- document.getElementById('installTitle').textContent='Save Kinetic Cards';
- shortcutButton.textContent=isAppleMobile?'How to add to Home Screen':isAndroid?'Add to Home Screen':'Save desktop shortcut';
- saveChoices.hidden=false;
- appleHelp.hidden=true;
- appleHint.hidden=!isAppleMobile;
- if(isAppleMobile){
-   useBrowserLink=isStandalone();
-   if(!useBrowserLink){
-     try{
-       openShortcutHome();
-     }catch{useBrowserLink=true}
-   }
-   appleHint.textContent=useBrowserLink
-     ? 'Open Kinetic Cards in Safari to add its icon.'
-     : 'Tap Share in your browser, choose Add to Home Screen, then tap Add. Your iPhone will place the Kinetic Cards icon on your Home Screen.';
-   copyShortcutStatus.textContent='';
-   manualShortcut.hidden=true;
- }
- shortcutSteps.hidden=true;
  const provider=isAppleMobile?'apple':isAndroid?'google':null;
- walletButton.hidden=!provider;
  walletUrl=provider?item.wallet?.[provider]:null;
+ if(isAppleMobile&&!walletUrl){showAppleSaveNotice();return}
+ document.getElementById('installTitle').textContent='Save Kinetic Cards';
+ shortcutButton.textContent=isAppleMobile||isAndroid?'Add to Home Screen':'Save desktop shortcut';
+ shortcutSteps.hidden=true;
+ walletButton.hidden=!provider;
  if(provider){
    walletButton.textContent='Add to '+(isAppleMobile?'Apple':'Google')+' Wallet';
    walletButton.disabled=!walletUrl;
@@ -436,22 +451,7 @@ document.getElementById('copyShortcut').addEventListener('click',async()=>{
  }
 });
 shortcutButton.addEventListener('click',()=>{
- if(isAppleMobile){
-   const chrome=/CriOS\//.test(navigator.userAgent);
-   const title=document.getElementById('installTitle');
-   title.textContent='Add Kinetic Cards to Home Screen';
-   saveChoices.hidden=true;
-   appleHint.hidden=true;
-   appleHelp.hidden=false;
-   document.getElementById('appleShareStep').textContent=useBrowserLink
-     ? 'Copy the Kinetic Cards link below, open it in Safari, then tap Share in the page menu.'
-     : chrome?'Tap the Share icon beside Chrome’s address bar.':'Tap the browser’s Share icon (a square with an up arrow). In Safari, it may be in the page menu.';
-   document.getElementById('appleMissingAction').textContent='In Safari, if the action is missing, scroll to Edit Actions to add it. If you’re inside another app, copy the Kinetic Cards link and open it in Safari.';
-   title.tabIndex=-1;
-   title.focus();
-   saveDialog.scrollTop=0;
-   return;
- }
+ if(isAppleMobile){showAppleSaveNotice();return}
  const installed=isStandalone();
  if(!installed)openShortcutHome();
  shortcutLink.href=shortcutUrl.href;
