@@ -147,7 +147,7 @@ button.primary.share-main,.review-action.secondary-action,#customerReview summar
  <button class="save-pill" type="button" id="saveShortcut">Add to Home Screen</button>
  <button class="save-pill" type="button" id="saveWallet" hidden></button>
 </div>
-<div id="shortcutSteps" hidden><p id="shortcutText"></p><a id="shortcutLink" target="_blank" rel="noopener">Open this card in a browser</a></div>
+<div id="shortcutSteps" hidden><p id="shortcutText"></p><a id="shortcutLink" target="_blank" rel="noopener">View card</a></div>
 <form method="dialog"><button>Done</button></form>
 </dialog><footer>KINETIC CARDS</footer></main><script>const data=[{name:'Lakeland Developments',tag:'Property • Plumbing • Bathrooms',url:'https://lakelanddevelopments.uk',"logo":"ld.webp","accent":"#83d9ff","review":"https://g.page/r/CVe6hwJu_nqREBM/review","qr":"ld-review.svg"},{name:'Digital Kinetics',tag:'Web design & development',url:'https://digitalkinetics.uk',"logo":"dk.webp","accent":"#77a8ff","review":"https://g.page/r/CeR1rHngBNdaEBM/review","qr":"dk-review.svg"},{name:'Lakeland Touring',tag:'Caravan hire • Self-tow or delivered',url:'https://lakelandtouring.uk/',"logo":"lt.webp","accent":"#f0c785","review":"https://g.page/r/Cd8oCxTgn5yTEBM/review","qr":"lt-review.svg"}];const contact=[
  {phone:'+441228307053',email:'LakelandDevelopments@Worx365Group.uk',id:'lakeland-developments'},
@@ -155,7 +155,7 @@ button.primary.share-main,.review-action.secondary-action,#customerReview summar
  {phone:'+441228307953',email:'LakelandTouring@Worx365Group.uk',id:'lakeland-touring'}
 ];let i=0;try{const saved=Number(localStorage.getItem('kineticCard'));if(Number.isInteger(saved)&&saved>=0&&saved<data.length)i=saved}catch{};function render(){let d=data[i];document.getElementById('businessCall').href='tel:'+contact[i].phone;document.getElementById('businessEmail').href='mailto:'+contact[i].email;document.getElementById('businessWeb').href=d.url;for(let id of ['name','reviewName','detailName'])document.getElementById(id).textContent=d.name;document.getElementById('tag').textContent=d.tag;brandCard(document.getElementById('mark'),d);const qr=document.getElementById('reviewQR');qr.src='./'+d.qr;qr.alt='Google review QR code for '+d.name;document.getElementById('reviewLink').href=d.review;document.getElementById('site').textContent=d.url;document.getElementById('count').textContent=(i+1)+' / '+data.length;try{localStorage.setItem('kineticCard',i)}catch{}}function show(id){document.querySelector('main').dataset.view=id;for(let x of ['home','review','details'])document.getElementById(x).style.display=x===id?'block':'none'}async function copy(){try{await navigator.clipboard.writeText(data[i].url);alert('Copied')}catch{prompt('Copy website',data[i].url)}}async function share(){
  const url=new URL('/#business/'+contact[i].id,'https://cards.worx365group.uk').href;
- if(navigator.share){try{await navigator.share({title:data[i].name,url});return}catch(error){if(error.name==='AbortError')return}}
+ if(navigator.share){try{await navigator.share({title:'View '+data[i].name+' card',url});return}catch(error){if(error.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(url);alert('Card link copied')}catch{prompt('Copy this card link',url)}
 }function setHero(panel,key){
   panel.classList.add('hero-glass');
@@ -316,7 +316,7 @@ document.getElementById('customerShare').addEventListener('click',async()=>{
  if(!item)return;
  const url=new URL('/'+customerPath(item),'https://cards.worx365group.uk').href;
  if(navigator.share){
-   try{await navigator.share({title:item.name,text:item.name+' business card',url});return}
+   try{await navigator.share({title:'View '+item.name+' card',url});return}
    catch(error){if(error.name==='AbortError')return}
  }
  try{
@@ -385,13 +385,9 @@ shortcutButton.addEventListener('click',()=>{
  shortcutLink.href=shortcutUrl.href;
  shortcutLink.hidden=!installed;
  if(isAppleMobile){
-   const chrome=/CriOS\//i.test(navigator.userAgent);
-   const start=installed?'Open this card in your browser. ': '';
-   const shareStep=chrome?'Tap Share beside Chrome’s address bar':'Tap Share in your browser';
-   shortcutText.textContent=start+shareStep+', choose Add to Home Screen, then tap Add.';
+   shortcutText.textContent=(installed?'Tap View card, then tap Share':'Tap Share')+', choose Add to Home Screen, then tap Add.';
  }else if(isAndroid){
-   shortcutText.textContent=(installed?'Open this card in Chrome. ':'In Chrome, ')+
-       'open the menu, choose Add to Home screen or Install and create shortcut, then Create shortcut and Add.';
+   shortcutText.textContent=(installed?'Tap View card, then open the menu':'Open the menu')+', choose Add to Home screen or Install and create shortcut, then Create shortcut and Add.';
  }else if(/Win/.test(navigator.platform)||/Mac/.test(navigator.platform)){
    const mac=/Mac/.test(navigator.platform);
    const contents=mac
