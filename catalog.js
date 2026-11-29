@@ -60,6 +60,45 @@ const customers = [
     "tel": "+447337459982",
     "review": "https://share.google/DfgsmwYskEA6YEfFb",
     "qr": "ea-review.svg"
+  },
+  {
+    "id": "sh-plumbing",
+    "name": "S.H Plumbing Services",
+    "initials": "SH",
+    "tag": "Plumbing, boilers, central heating and bathrooms · Carlisle and a 50-mile radius · 24/7 emergency cover",
+    "url": "https://shplumbingservices.co.uk/",
+    "phone": "07498 952462",
+    "tel": "+447498952462",
+    "email": "stephen@shplumbingservices.co.uk",
+    "links": [
+      {
+        "label": "Mobile · 07498 952462",
+        "href": "tel:+447498952462"
+      },
+      {
+        "label": "Office · 01228 941000",
+        "href": "tel:+441228941000"
+      },
+      {
+        "label": "stephen@shplumbingservices.co.uk",
+        "href": "mailto:stephen@shplumbingservices.co.uk"
+      },
+      {
+        "label": "WhatsApp",
+        "href": "https://wa.me/447498952462"
+      },
+      {
+        "label": "Request a free quote",
+        "href": "https://shplumbingservices.co.uk/contact"
+      },
+      {
+        "label": "Facebook",
+        "href": "https://www.facebook.com/profile.php?id=61568111978375"
+      }
+    ],
+    "review": "https://www.google.com/maps/place/S.H+Plumbing+Services/@54.8815762,-2.9281472,17z/data=!3m1!4b1!4m6!3m5!1s0x8889a0b32264d915:0xd8fb36782ba2dd52!8m2!3d54.8815762!4d-2.9281472!16s%2Fg%2F11mc9drhvp",
+    "reviewListing": true,
+    "qr": "sh-google.svg"
   }
 ];
 
