@@ -98,11 +98,13 @@ button.primary.share-main,.review-action.secondary-action,#customerReview summar
  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
 }
 #appleSaveNotice::backdrop{background:#0207166e}
-#appleSaveNotice h2{font-size:1.3rem;line-height:1.2;margin:0 30px 14px 0}
+#appleSaveNotice h2{font-size:1.3rem;line-height:1.2;margin:0 0 14px}
 #appleSaveNotice ol{padding-inline-start:1.3em;margin:0}
 #appleSaveNotice li+li{margin-top:7px}
 #appleSaveNotice li::marker{color:#9fe5ff;font-weight:650}
-#appleSaveNotice .close-help{position:absolute;top:6px;right:6px;display:grid;place-items:center;width:44px;height:44px;padding:0;background:transparent;border:0;font-size:1.5rem}
+#appleSaveNotice .browser-share-symbol{width:1.35em;height:1.35em;vertical-align:-.22em;color:#a9e8ff}
+#appleSaveNotice form{margin-top:16px}
+#appleSaveNotice .confirm-help{min-height:44px;font-weight:650}
 #appleSaveFallback{margin-top:14px}
 #appleSaveFallback summary{cursor:pointer;color:#b2dcff;font-size:.9rem}
 #manualShortcut{width:100%;font-size:1rem}
@@ -162,10 +164,9 @@ button.primary.share-main,.review-action.secondary-action,#customerReview summar
 <a class="btn customer-back secondary-action" href="#customers">Back to Our Customers</a>
 </section><dialog id="appleSaveNotice" aria-labelledby="appleSaveTitle">
  <h2 id="appleSaveTitle" tabindex="-1" autofocus>Save Kinetic Cards</h2>
- <form method="dialog"><button class="close-help" aria-label="Close Home Screen instructions">×</button></form>
  <p id="appleInstalled" hidden>You’re using the Home Screen version of Kinetic Cards.</p>
  <ol id="appleSaveSteps">
-  <li id="appleOpenMenu"></li>
+  <li><svg class="browser-share-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 9H5.5A1.5 1.5 0 0 0 4 10.5v10A1.5 1.5 0 0 0 5.5 22h13a1.5 1.5 0 0 0 1.5-1.5v-10A1.5 1.5 0 0 0 18.5 9H16M12 15V2m-4 4 4-4 4 4"/></svg> <span id="appleOpenMenu"></span></li>
   <li>Choose <strong>Add to Home Screen</strong>.</li>
   <li>Tap <strong>Add</strong> to place the Kinetic Cards icon on your Home Screen.</li>
  </ol>
@@ -175,6 +176,7 @@ button.primary.share-main,.review-action.secondary-action,#customerReview summar
   <p id="copyShortcutStatus" role="status"></p>
   <input id="manualShortcut" aria-label="Kinetic Cards link to copy" readonly hidden>
  </details>
+ <form method="dialog"><button class="save-pill confirm-help" type="submit">OK</button></form>
 </dialog>
 <dialog id="installHelp" aria-labelledby="installTitle">
 <h2 id="installTitle">Save Kinetic Cards</h2>
