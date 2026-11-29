@@ -64,7 +64,8 @@ const customers = [
   {
     "id": "sh-plumbing",
     "name": "S.H Plumbing Services",
-    "initials": "SH",
+    "logo": "https://assets.cdn.filesafe.space/Q7B2k7wxtcLUqtfcjzgy/media/67e356f93f38fa4e3ef263fe.svg",
+    "hero": "https://shplumbingservices.co.uk/cdn-cgi/image/width=1920/carlisle-street-hero.webp",
     "tag": "Plumbing, boilers, central heating and bathrooms · Carlisle and a 50-mile radius · 24/7 emergency cover",
     "url": "https://shplumbingservices.co.uk/",
     "phone": "07498 952462",

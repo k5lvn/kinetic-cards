@@ -161,12 +161,9 @@ a.review-pill:focus-visible,button.review-pill:focus-visible{outline:2px solid #
 .directory a.btn{justify-content:flex-start;gap:14px;padding:12px 18px;font-weight:600}
 .customer-links>*{flex-direction:column;gap:4px;border-radius:16px}
 .customer-links .card-action-icon{margin:0}
-.customer-initials{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#19344b;color:#f1f8ff;font-weight:750}
-.mark .customer-initials{width:96px;height:96px;font-size:2.4rem;border-radius:22px}
-.customer-info{margin:16px 0}
-.customer-info summary{cursor:pointer;color:#c4eaff}
-.customer-info ul{list-style:none;padding:0;margin:8px 0;text-align:left}
-.customer-info a{display:block;padding:9px 4px;color:#d6efff;overflow-wrap:anywhere}
+
+.customer-extra{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;list-style:none;padding:0;margin:12px 0 0}
+.customer-extra a{display:inline-flex;align-items:center;min-height:44px;color:#c8eaff;overflow-wrap:anywhere;font-size:.9rem}
 #customerNav button{min-width:44px;min-height:44px}
 #customerCarousel .glass{align-self:flex-start}
 #customerCarousel .customer-glass{min-width:0}
@@ -201,7 +198,7 @@ a.review-pill:focus-visible,button.review-pill:focus-visible{outline:2px solid #
 <section id="customer" hidden>
 <h1 id="customerName" tabindex="-1"></h1>
 <div class="card-viewport" id="customerCarousel"><div class="card-track" id="customerTrack"><div class="glass customer-glass" id="customerGlass">
-<div class="mark"><img id="customerLogo" alt=""><span id="customerInitials" class="customer-initials" aria-hidden="true" hidden></span></div>
+<div class="mark"><img id="customerLogo" alt=""></div>
 <p class="customer-tag" id="customerTag"></p>
 <div class="customer-links">
 <a id="customerCall" class="btn"><svg class="card-action-icon" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.5 3h-3C4.1 3 3 4.1 3 5.5 3 14 10 21 18.5 21c1.4 0 2.5-1.1 2.5-2.5v-3l-5-2-1.9 2.4a13.3 13.3 0 0 1-6-6L10.5 8z"/></svg>Call</a>
@@ -209,7 +206,6 @@ a.review-pill:focus-visible,button.review-pill:focus-visible{outline:2px solid #
 <a id="customerEmail" class="btn"><svg class="card-action-icon" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>Email</a>
 <button type="button" aria-label="Save card" onclick="openSaveOptions()"><svg class="card-action-icon" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2m-4 1v10m-4-4 4 4 4-4"/></svg>Save</button></div><button id="customerShare" class="primary share-main" type="button"><svg class="share-icon" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m8.5 10.5 7-4m-7 7 7 4"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/></svg>Share card</button>
 <p id="customerShareStatus" role="status" hidden></p>
-<details class="customer-info" id="customerInfo" hidden><summary>Contact details</summary><ul id="customerInfoLinks"></ul></details>
 <details class="customer-review" id="customerReview" style="margin-top:20px"><summary><span class="review-mark" aria-hidden="true">G<svg viewBox="0 0 20 20" width="11" height="11" fill="currentColor"><path d="m10 1.5 2.5 5.2 5.8.8-4.2 4.1 1 5.8L10 14.7l-5.1 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></span>Leave a Google review</summary><div class="qr"><img id="customerQR" width="224" height="224" alt=""></div><a id="customerReviewLink" class="btn review-pill" target="_blank" rel="noopener noreferrer"><span class="review-mark" aria-hidden="true">G<svg viewBox="0 0 20 20" width="11" height="11" fill="currentColor"><path d="m10 1.5 2.5 5.2 5.8.8-4.2 4.1 1 5.8L10 14.7l-5.1 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></span>Open Google review form</a></details>
 </div></div></div>
 <nav id="customerNav" aria-label="Customer cards">
@@ -218,6 +214,7 @@ a.review-pill:focus-visible,button.review-pill:focus-visible{outline:2px solid #
  <button type="button" id="nextCustomer" aria-label="Next customer">›</button>
 </nav>
 <a class="btn customer-back secondary-action review-pill" href="#customers">Back to Our Customers</a>
+<ul id="customerExtra" class="customer-extra" aria-label="More ways to contact this business" hidden></ul>
 </section><dialog id="appleSaveNotice" aria-labelledby="appleSaveTitle">
  <h2 id="appleSaveTitle" tabindex="-1" autofocus>Save Kinetic Cards</h2>
  <p id="appleInstalled" hidden>You’re using the Home Screen version of Kinetic Cards.</p>
@@ -246,9 +243,9 @@ a.review-pill:focus-visible,button.review-pill:focus-visible{outline:2px solid #
  const url=new URL('/#business/'+data[i].id,'https://cards.worx365group.uk').href;
  if(navigator.share){try{await navigator.share({title:'View '+data[i].name+' card',url});return}catch(error){if(error.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(url);alert('Card link copied')}catch{prompt('Copy this card link',url)}
-}function setHero(panel,key){
+}function setHero(panel,key,source='./'+key+'-hero.webp'){
   panel.classList.add('hero-glass');
-  panel.style.setProperty('--hero','url("./'+key+'-hero.webp")');
+  panel.style.setProperty('--hero','url("'+source+'")');
 }
 function brandCard(mark,item){mark.querySelector('img').src='./'+item.logo;const panel=mark.closest('.glass');panel.style.setProperty('--accent',item.accent);setHero(panel,item.logo.slice(0,2))}
 const card=document.getElementById('card');
@@ -357,9 +354,8 @@ const customerReview=document.getElementById('customerReview');
 function customerPath(item){return '#customer/'+item.id}
 for(const item of customers){
  const link=document.createElement('a');
- const logo=document.createElement(item.logo?'img':'span');
- if(item.logo){logo.src='./'+item.logo;logo.alt=''}
- else{logo.className='customer-initials';logo.textContent=item.initials;logo.setAttribute('aria-hidden','true')}
+ const logo=document.createElement('img');
+ logo.src=item.logo;logo.alt='';
  link.className='btn';link.href=customerPath(item);
  link.append(logo,document.createTextNode(item.name));
  customerList.append(link);
@@ -375,32 +371,14 @@ function customerAt(step){
  return customers[(n+step+customers.length)%customers.length];
 }
 function paintCustomer(item,panel,fields){
- fields.customerLogo.hidden=!item.logo;
- fields.customerInitials.hidden=Boolean(item.logo);
- if(item.logo){
-   fields.customerLogo.src='./'+item.logo;
-   setHero(panel,item.logo.slice(0,2));
- }else{
-   fields.customerLogo.removeAttribute('src');
-   fields.customerInitials.textContent=item.initials;
-   panel.classList.add('hero-glass');
-   panel.style.setProperty('--hero','linear-gradient(145deg,#274d66,#101f31)');
- }
+ fields.customerLogo.src=item.logo;
+ setHero(panel,item.logo.slice(0,2),item.hero);
  fields.customerTag.textContent=item.tag;
  fields.customerCall.href='tel:'+item.tel;
  fields.customerWebsite.href=item.url;
  fields.customerEmail.hidden=!item.email;
  if(item.email)fields.customerEmail.href='mailto:'+item.email;
  else fields.customerEmail.removeAttribute('href');
- fields.customerInfo.open=false;
- fields.customerInfo.hidden=!item.links?.length;
- fields.customerInfoLinks.replaceChildren();
- for(const detail of item.links||[]){
-   const row=document.createElement('li');
-   const link=document.createElement('a');
-   link.textContent=detail.label;link.href=detail.href;
-   row.append(link);fields.customerInfoLinks.append(row);
- }
  fields.customerShareStatus.hidden=true;
  fields.customerReview.open=false;
  fields.customerReview.hidden=!item.review;
@@ -424,6 +402,18 @@ window.addEventListener('keydown',event=>{
    event.preventDefault();which(event.key==='ArrowLeft'?-1:1);
  }
 });
+const customerExtra=document.getElementById('customerExtra');
+function renderCustomerExtra(item){
+ customerExtra.replaceChildren();
+ const extraLinks=(item.links||[]).filter(link=>link.href!=='tel:'+item.tel&&link.href!=='mailto:'+item.email);
+ customerExtra.hidden=extraLinks.length===0;
+ for(const {href,label} of extraLinks){
+   const row=document.createElement('li');
+   const link=document.createElement('a');
+   link.href=href;link.textContent=label;
+   row.append(link);customerExtra.append(row);
+ }
+}
 function routeCustomer(){
  const hash=location.hash;
  document.getElementById('refreshCards').hidden=Boolean(hash&&hash!=='#'&&!hash.startsWith('#business/'));
@@ -442,6 +432,7 @@ function routeCustomer(){
  document.getElementById('customerName').textContent=item.name;
  document.title=item.name+' | Kinetic Cards';
  paintCustomer(item,customerPanel,fields);
+ renderCustomerExtra(item);
  for(const neighbour of customerNeighbours)paintCustomer(customerAt(neighbour.step),neighbour.panel,neighbour.fields);
  customerNav.hidden=customers.length<2;
  document.getElementById('customerCount').textContent=(customers.indexOf(item)+1)+' / '+customers.length;
