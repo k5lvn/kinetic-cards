@@ -3,7 +3,7 @@ const path = require('node:path');
 const os = require('node:os');
 const {createHash, X509Certificate} = require('node:crypto');
 const {execFileSync} = require('node:child_process');
-const {businesses, customers} = require('../catalog.js');
+const {loadCatalog} = require('./seal-catalog.cjs');
 
 const root = path.resolve(__dirname, '..');
 const origin = 'https://cards.worx365group.uk/';
@@ -20,8 +20,7 @@ function field(key, label, value) {
 }
 
 function makePass(item, group, identity) {
-  const route = group + '/' + item.id;
-  const cardUrl = new URL('#' + route, origin).href;
+  const cardUrl = new URL(item.sharePath, origin).href;
   const phone = item.tel || item.phone;
   const details = [field('card', 'Open business card', cardUrl), field('site', 'Website', item.url)];
   if (item.email) details.push(field('email', 'Email', item.email));
@@ -62,6 +61,7 @@ function createArchive(work, output, pass, signing) {
 
 function build(destination) {
   if (!destination) throw new Error('Usage: node scripts/build-wallet-passes.cjs NEW_OUTPUT_DIRECTORY');
+  const {businesses, customers} = loadCatalog(fs.readFileSync(0, 'utf8').trim());
   const output = path.resolve(destination);
   if (fs.existsSync(output)) throw new Error('Use a new output directory.');
   const signing = {cert:requiredFile('PASS_CERT_FILE'), key:requiredFile('PASS_KEY_FILE'), wwdr:requiredFile('PASS_WWDR_FILE')};
@@ -80,10 +80,10 @@ function build(destination) {
         const pass = makePass(item,group,{passTypeIdentifier,teamIdentifier});
         const filename = pass.serialNumber+'.pkpass';
         createArchive(path.join(staging,pass.serialNumber),path.join(bundles,filename),pass,signing);
-        links[group+'/'+item.id] = './wallet/'+filename;
+        links[group+'/'+item.id] = filename;
       }
     }
-    fs.writeFileSync(path.join(bundles,'apple-passes.js'),'const appleWalletPasses = '+JSON.stringify(links,null,2)+';\n');
+    fs.writeFileSync(path.join(bundles,'pass-files.json'),JSON.stringify(links,null,2)+'\n');
     fs.renameSync(bundles,output);
   } finally { fs.rmSync(staging,{recursive:true,force:true}); }
 }

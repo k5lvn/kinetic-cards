@@ -1,9 +1,11 @@
 # Apple Wallet business cards
 
-Each Wallet pass contains one business’s name, services and contact details. Its QR code opens that business’s Kinetic Cards page. The Home Screen shortcut opens the directory.
+A signed pass and its barcode identify one business. The barcode uses the same single-card link as that business’s Share button.
 
-To connect a pass issued by a Wallet provider, set that card’s entry in `apple-passes.js` to its HTTPS pass URL. Use its full catalogue route as the key, for example `customer/mg-scaffolding`. Leave unissued cards out of the map.
+Set an individual card’s wallet.apple or wallet.google field in the private catalogue to its issued pass URL. Seal the catalogue after changing it.
 
-To issue passes yourself, use Node.js, OpenSSL, ImageMagick (`convert`) and `zip`. Set `PASS_CERT_FILE`, `PASS_KEY_FILE` and `PASS_WWDR_FILE` to local PEM file paths for your Apple Pass Type ID certificate, its private key and the Apple WWDR intermediate that issued it. Keep the private key outside the repository.
+To issue Apple passes yourself, use Node.js, OpenSSL, ImageMagick (convert) and zip. Set PASS_CERT_FILE, PASS_KEY_FILE and PASS_WWDR_FILE to the paths of your Apple Pass Type ID PEM certificate, PEM private key and Apple WWDR intermediate. Build into a new private directory outside the checkout.
 
-Run `node scripts/build-wallet-passes.cjs /path/to/new-output` from the checkout. The command reads the website catalogue, gives each card its own stable serial number and produces five signed passes plus a URL map. Host the passes with the content type `application/vnd.apple.pkpass`. The generated map assumes the passes are served from this site's `/wallet/` folder. For a separate pass host, use its HTTPS URLs instead. Publish the map after the signed files are available and check the Add preview on an iPhone.
+    node scripts/build-wallet-passes.cjs /private/new-passes < /private/owner-code
+
+Keep the generated pass map private. Host individual passes on your pass provider with the application/vnd.apple.pkpass content type and set each card's wallet.apple field to its own URL. The pass contains the recipient link, so publish passes only through a service that controls access to each pass. Check the Add preview on an iPhone before distributing passes.
