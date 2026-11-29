@@ -1,0 +1,66 @@
+const data = [
+  {
+    "name": "Lakeland Developments",
+    "tag": "Property • Plumbing • Bathrooms",
+    "url": "https://lakelanddevelopments.uk",
+    "logo": "ld.webp",
+    "accent": "#83d9ff",
+    "review": "https://g.page/r/CVe6hwJu_nqREBM/review",
+    "qr": "ld-review.svg",
+    "phone": "+441228307053",
+    "email": "LakelandDevelopments@Worx365Group.uk",
+    "id": "lakeland-developments"
+  },
+  {
+    "name": "Digital Kinetics",
+    "tag": "Web design & development",
+    "url": "https://digitalkinetics.uk",
+    "logo": "dk.webp",
+    "accent": "#77a8ff",
+    "review": "https://g.page/r/CeR1rHngBNdaEBM/review",
+    "qr": "dk-review.svg",
+    "phone": "+441228307853",
+    "email": "DigitalKinetics@Worx365Group.uk",
+    "id": "digital-kinetics"
+  },
+  {
+    "name": "Lakeland Touring",
+    "tag": "Caravan hire • Self-tow or delivered",
+    "url": "https://lakelandtouring.uk/",
+    "logo": "lt.webp",
+    "accent": "#f0c785",
+    "review": "https://g.page/r/Cd8oCxTgn5yTEBM/review",
+    "qr": "lt-review.svg",
+    "phone": "+441228307953",
+    "email": "LakelandTouring@Worx365Group.uk",
+    "id": "lakeland-touring"
+  }
+];
+
+const customers = [
+  {
+    "id": "mg-scaffolding",
+    "name": "MG Scaffolding Ltd",
+    "tag": "Residential, commercial and industrial scaffolding · Carlisle",
+    "url": "https://mgscaffoldingltd.co.uk/",
+    "logo": "mg.webp",
+    "phone": "07305 230518",
+    "tel": "+447305230518",
+    "email": "mgscaffoldingltd@gmail.com",
+    "review": "https://g.page/r/CV7TGA69w1m7EBM/review",
+    "qr": "mg-review.svg"
+  },
+  {
+    "id": "ea-roofing",
+    "name": "EA Roofing Services",
+    "tag": "Roofing · Carlisle, Cumbria and South West Scotland",
+    "url": "https://earoofingcumbria.co.uk/",
+    "logo": "ea.png",
+    "phone": "07337 459982",
+    "tel": "+447337459982",
+    "review": "https://share.google/DfgsmwYskEA6YEfFb",
+    "qr": "ea-review.svg"
+  }
+];
+
+if (typeof module !== "undefined") module.exports = {businesses:data, customers};
