@@ -92,7 +92,9 @@ button.primary.share-main,.review-action.secondary-action,#customerReview summar
 #installHelp form button{min-height:44px;padding:8px 16px}
 @media (max-width:540px), (orientation:landscape) and (max-height:500px) and (max-width:950px){
  main[data-view="home"]{width:100%;max-width:540px;height:100dvh;display:grid;grid-template-rows:auto auto minmax(min-content,1fr);gap:5px;padding:max(8px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
- html:has(main[data-view="home"]),body:has(main[data-view="home"]){overscroll-behavior-y:none}
+ html:has(main[data-view="home"]),body:has(main[data-view="home"]){overflow:hidden;overscroll-behavior:none}
+ body:has(main[data-view="home"]){position:fixed;inset:0}
+ main[data-view="home"]{overflow:auto;overscroll-behavior:none}
  main[data-view="home"] #home{display:grid!important;grid-template-rows:auto minmax(min-content,1fr) auto;gap:6px;min-width:0}
  main[data-view="home"] footer,#home .hint{display:none}
  #home .home-heading,#home nav,main[data-view="home"] .powered{margin:0}
@@ -331,6 +333,13 @@ window.addEventListener('hashchange',()=>{
 routeCustomer();
 
 const saveDialog=document.getElementById('installHelp');
+const cardShell=document.querySelector('main');
+// A fitted card has no vertical content to reveal. Preserve zoom and scrolling in longer views.
+cardShell.addEventListener('touchmove',event=>{
+ if(!event.cancelable||event.touches.length!==1||saveDialog.open||cardShell.dataset.view!=='home')return;
+ if(window.visualViewport?.scale>1||getComputedStyle(cardShell).overflowY!=='auto')return;
+ if(cardShell.scrollHeight<=cardShell.clientHeight+1)event.preventDefault();
+},{passive:false});
 const shortcutButton=document.getElementById('saveShortcut');
 const walletButton=document.getElementById('saveWallet');
 const shortcutSteps=document.getElementById('shortcutSteps');
@@ -376,8 +385,10 @@ shortcutButton.addEventListener('click',()=>{
  shortcutLink.href=shortcutUrl.href;
  shortcutLink.hidden=!installed;
  if(isAppleMobile){
-   shortcutText.textContent=(installed?'Open this card in Safari. ':'In Safari, ')+
-       'tap Share, choose Add to Home Screen, then tap Add.';
+   const chrome=/CriOS\//i.test(navigator.userAgent);
+   const start=installed?'Open this card in your browser. ': '';
+   const shareStep=chrome?'Tap Share beside Chrome’s address bar':'Tap Share in your browser';
+   shortcutText.textContent=start+shareStep+', choose Add to Home Screen, then tap Add.';
  }else if(isAndroid){
    shortcutText.textContent=(installed?'Open this card in Chrome. ':'In Chrome, ')+
        'open the menu, choose Add to Home screen or Install and create shortcut, then Create shortcut and Add.';
