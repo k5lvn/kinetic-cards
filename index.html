@@ -91,15 +91,16 @@ button.primary.share-main,.review-action.secondary-action,#customerReview summar
 #installHelp form{text-align:right}
 #installHelp form button{min-height:44px;padding:8px 16px}
 @media (max-width:540px), (orientation:landscape) and (max-height:500px) and (max-width:950px){
- main[data-view="home"]{width:100%;max-width:540px;height:100dvh;display:grid;grid-template-rows:auto auto minmax(min-content,1fr);gap:5px;padding:max(8px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+ main[data-view="home"]{width:100%;max-width:540px;height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(min-content,1fr);gap:5px;padding:max(8px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
  html:has(main[data-view="home"]),body:has(main[data-view="home"]){overflow:hidden;overscroll-behavior:none}
  body:has(main[data-view="home"]){position:fixed;inset:0}
  main[data-view="home"]{overflow:auto;overscroll-behavior:none}
- main[data-view="home"] #home{display:grid!important;grid-template-rows:auto minmax(min-content,1fr) auto;gap:6px;min-width:0}
+ main[data-view="home"] #home{display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(min-content,1fr) auto;gap:6px;min-width:0}
  main[data-view="home"] footer,#home .hint{display:none}
  #home .home-heading,#home nav,main[data-view="home"] .powered{margin:0}
  main[data-view="home"] .powered img{height:24px;width:88px}
  #home h1{font-size:clamp(1.35rem,6vw,1.8rem)}
+ #home #carousel{min-width:0}
  #home #track{height:100%}
  #track>.glass{display:flex;flex-direction:column;padding:clamp(12px,2dvh,20px) clamp(13px,4vw,22px)}
  #track .mark{height:auto;flex:1 1 0;min-height:34px;align-items:center;padding:0}
