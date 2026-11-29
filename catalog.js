@@ -96,8 +96,7 @@ const customers = [
         "href": "https://www.facebook.com/profile.php?id=61568111978375"
       }
     ],
-    "review": "https://www.google.com/maps/place/S.H+Plumbing+Services/@54.8815762,-2.9281472,17z/data=!3m1!4b1!4m6!3m5!1s0x8889a0b32264d915:0xd8fb36782ba2dd52!8m2!3d54.8815762!4d-2.9281472!16s%2Fg%2F11mc9drhvp",
-    "reviewListing": true,
+    "review": "https://www.google.com/maps/place//data=!4m3!3m2!1s0x8889a0b32264d915:0xd8fb36782ba2dd52!12e1",
     "qr": "sh-google.svg"
   }
 ];
