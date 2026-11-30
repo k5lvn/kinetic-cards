@@ -190,3 +190,11 @@ a.review-pill:focus-visible,button.review-pill:focus-visible{outline:2px solid #
 .owner-gate input[type=password]{font:inherit;color:inherit;padding:12px;border:1px solid #849ab5;border-radius:12px;background:#101c30}
 .owner-gate input[type=checkbox]{margin-right:8px}
 .owner-lock{font-size:.85rem;display:block;margin:12px auto}
+
+/* Owner unlock: prominent, thumb-friendly biometric action. */
+#ownerGate:has(#unlockPasskey:not([hidden])){min-height:100dvh;position:relative;padding-top:max(32px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom));text-align:center}
+#ownerGate:has(#unlockPasskey:not([hidden])) #gateTitle{margin-top:max(24px,calc(50dvh - 145px));margin-bottom:18px;font-size:24px}
+#unlockPasskey:not([hidden]){display:block;width:100%;min-height:76px;padding:20px 16px;border-radius:24px;font-size:1.25rem;font-weight:700;color:#f4faff;border:1px solid #94d5ffc4;background:radial-gradient(ellipse at 10% 0%,#91dfff55,transparent 65%),linear-gradient(145deg,#285575,#192e4b 60%,#51446d);box-shadow:inset 1px 2px 6px #d2f5ff55,inset -3px -3px 8px #b29bff52,0 8px 24px #01091999}
+#unlockPasskey:focus-visible{outline:2px solid #a4eaff;outline-offset:4px}
+#ownerGate:has(#unlockPasskey:not([hidden])) #unlock{margin-top:22px;font-size:.9rem;text-align:left}
+#ownerGate:has(#unlockPasskey:not([hidden])) #unlock button{width:100%;min-height:44px;padding:10px}
