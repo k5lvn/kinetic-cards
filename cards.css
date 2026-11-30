@@ -198,3 +198,6 @@ a.review-pill:focus-visible,button.review-pill:focus-visible{outline:2px solid #
 #unlockPasskey:focus-visible{outline:2px solid #a4eaff;outline-offset:4px}
 #ownerGate:has(#unlockPasskey:not([hidden])) #unlock{margin-top:22px;font-size:.9rem;text-align:left}
 #ownerGate:has(#unlockPasskey:not([hidden])) #unlock button{width:100%;min-height:44px;padding:10px}
+
+#track .website-tile .website-link{display:flex;align-items:center;justify-content:center;gap:.6rem;min-height:48px;margin-block:8px;font-size:1rem}
+#track .website-tile .website-link .card-action-icon{margin:0}
