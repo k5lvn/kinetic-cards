@@ -1,0 +1,19 @@
+{
+  "id": "worx365-energy",
+  "name": "Worx365 Energy",
+  "tag": "Group enquiries · 0333 090 8075",
+  "url": "https://worx365energy.uk/",
+  "phone": "+443330908075",
+  "email": "worx365energy@worx365group.uk",
+  "hero": "/energy-site.webp",
+  "heroAlt": "Worx365 Energy homepage",
+  "accent": "#a7e241",
+  "sharePath": "/card/?id=worx365-energy",
+  "feedback": "https://worx365energy.uk/reviews.html",
+  "links": [
+    {
+      "label": "Message Energy on WhatsApp",
+      "href": "https://wa.me/447383660882"
+    }
+  ]
+}

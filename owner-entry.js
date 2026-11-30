@@ -24,15 +24,37 @@ function clearSavedKey() {
   try { localStorage.removeItem(keyName) } catch {}
 }
 
+async function loadCatalog(code, refresh = false) {
+  const catalog = await readSealedCard('/sealed/owner.txt', code);
+  const brandIds = ['worx365-group', 'worx365-energy', 'crankhub'];
+  const results = await Promise.allSettled(brandIds.map(async id => {
+    const response = await fetch('/card/' + id + '.json', {cache: 'no-store'});
+    if (!response.ok) throw new Error('Card unavailable');
+    return response.json();
+  }));
+  const missingBrands = results.some(result => result.status === 'rejected');
+  if (missingBrands && refresh) throw new Error('Card unavailable');
+  const host = item => new URL(item.url).hostname.replace(/^www\./, '');
+  const hosts = new Set(catalog.businesses.map(host));
+  for (const result of results) {
+    if (result.status === 'fulfilled' && !hosts.has(host(result.value))) {
+      catalog.businesses.push(result.value);
+    }
+  }
+  if (missingBrands) document.getElementById('refreshStatus').textContent = 'Some cards couldn’t load. Tap refresh.';
+  return catalog;
+}
+
 async function unlock(code, remember, viaPasskey = false) {
-  const catalog = await readSealedCard('/sealed/owner.txt', code.trim());
+  const catalog = await loadCatalog(code.trim());
   currentCode = code.trim();
+  window.refreshOwnerCards = () => loadCatalog(currentCode, true);
   window.ownerCatalog = catalog;
   if (remember && !binding) {
     try { localStorage.setItem(keyName, code.trim()) } catch {}
   } else clearSavedKey();
   const script = document.createElement('script');
-  script.src = '/owner-app.js';
+  script.src = '/owner-app.js?v=20261130b';
   script.onload = () => {
     gate.remove();
     document.getElementById('ownerApp').hidden = false;

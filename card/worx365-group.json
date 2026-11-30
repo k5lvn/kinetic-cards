@@ -1,0 +1,13 @@
+{
+  "id": "worx365-group",
+  "name": "Worx365 Group",
+  "tag": "Group enquiries · 0333 090 8075",
+  "url": "https://worx365group.uk/",
+  "phone": "+443330908075",
+  "email": "info@worx365group.uk",
+  "hero": "/group-site.webp",
+  "heroAlt": "Worx365 Group homepage",
+  "accent": "#b4e600",
+  "sharePath": "/card/?id=worx365-group",
+  "feedback": "mailto:info@worx365group.uk?subject=Customer%20feedback"
+}

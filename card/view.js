@@ -5,13 +5,14 @@ const url = new URL(location.href);
 const id = url.searchParams.get('id');
 
 async function getCard() {
-  if (id === 'sh-plumbing') {
-    const response = await fetch('/card/sh-plumbing.json', {cache:'no-store'});
+  const protectedId = /^[a-f0-9]{32}$/.test(id || '');
+  if (!protectedId && /^[a-z][a-z0-9-]{0,47}$/.test(id || '')) {
+    const response = await fetch('/card/' + id + '.json', {cache:'no-store'});
     if (!response.ok) throw new Error('Unavailable');
     url.hash = '';
     return response.json();
   }
-  if (!/^[a-f0-9]{32}$/.test(id || '')) throw new Error('Unavailable');
+  if (!protectedId) throw new Error('Unavailable');
   let code = url.hash.slice(1);
   // Some Home Screen launchers drop fragments. Remember only the card opened on this device.
   const storageKey = 'kinetic-shared-' + id;
@@ -29,16 +30,21 @@ function showCard(item) {
   document.querySelector('meta[name="apple-mobile-web-app-title"]').content = item.name;
   el('customerName').textContent = item.name;
   el('customerTag').textContent = item.tag;
-  el('customerLogo').src = '/' + item.logo;
-  el('customerLogo').alt = item.name + ' logo';
+  el('customerLogo').src = item.heroAlt ? item.hero : '/' + item.logo;
+  el('customerLogo').alt = item.heroAlt || item.name + ' logo';
   const panel = el('customerGlass');
   panel.classList.add('hero-glass');
+  panel.classList.toggle('brand-preview', Boolean(item.heroAlt));
   panel.style.setProperty('--hero', 'url("' + (item.hero || '/' + item.logo.slice(0, 2) + '-hero.webp') + '")');
   el('customerCall').href = 'tel:' + phone;
   el('customerWebsite').href = item.url;
   el('customerEmail').hidden = !item.email;
   if (item.email) el('customerEmail').href = 'mailto:' + item.email;
   el('customerReview').hidden = !item.review;
+  if (item.feedback) {
+    el('customerFeedback').href = item.feedback;
+    el('customerFeedback').hidden = false;
+  }
   if (item.review) {
     el('customerQR').src = '/' + item.qr;
     el('customerQR').alt = 'Google reviews QR code for ' + item.name;

@@ -119,7 +119,7 @@ a.review-pill:focus-visible,button.review-pill:focus-visible{outline:2px solid #
 #installHelp form{text-align:right}
 #installHelp form button{min-height:44px;padding:8px 16px}
 @media (max-width:540px), (orientation:landscape) and (max-height:500px) and (max-width:950px){
- main[data-view="home"]{width:100%;max-width:540px;height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(min-content,1fr);gap:5px;padding:max(8px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+ main[data-view="home"]{width:100%;max-width:540px;height:100svh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(min-content,1fr);gap:5px;padding:max(8px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
  html:has(main[data-view="home"]),body:has(main[data-view="home"]){overflow:hidden;overscroll-behavior:none}
  body:has(main[data-view="home"]){position:fixed;inset:0}
  main[data-view="home"]{overflow:auto;overscroll-behavior:none}
@@ -199,5 +199,19 @@ a.review-pill:focus-visible,button.review-pill:focus-visible{outline:2px solid #
 #ownerGate:has(#unlockPasskey:not([hidden])) #unlock{margin-top:22px;font-size:.9rem;text-align:left}
 #ownerGate:has(#unlockPasskey:not([hidden])) #unlock button{width:100%;min-height:44px;padding:10px}
 
-#track .website-tile .website-link{display:flex;align-items:center;justify-content:center;gap:.6rem;min-height:48px;margin-block:8px;font-size:1rem}
-#track .website-tile .website-link .card-action-icon{margin:0}
+/* Keep landscape artwork fully visible above the actions on every card size. */
+.brand-preview.hero-glass::before {
+ background:radial-gradient(ellipse at 95% 0%,#34678075,transparent 54%),linear-gradient(155deg,#14263c,#0b1526 72%,#302541);
+}
+#track .brand-preview .mark,.customer-glass.brand-preview .mark {
+ position:relative; min-height:64px; align-items:center; padding:0;
+}
+#track .brand-preview .mark img,.customer-glass.brand-preview .mark img {
+ position:absolute; inset:0; width:100%; height:100%; max-width:none; max-height:none;
+ object-fit:contain; border-radius:8px;
+}
+a.feedback-action {width:100%; margin-top:10px;}
+
+html {-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+button,a.btn,summary {touch-action:manipulation;}
+.owner-gate input[type=password] {font-size:max(16px,1rem);}

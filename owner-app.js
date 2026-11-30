@@ -1,18 +1,4 @@
-const {businesses, customers} = window.ownerCatalog;
-
-// Public homepages supplement the carousel only after the owner catalogue unlocks.
-const websiteTiles = [
-  {name:'Worx365 Group', url:'https://worx365group.uk/', logo:'worx365-transparent.webp', accent:'#b4e600'},
-  {name:'Worx365 Energy', url:'https://worx365energy.uk/', hero:'energy-site.webp', accent:'#a7e241'},
-  {name:'CrankHub', url:'https://crankhub.uk/', logo:'crankhub-mark.webp', accent:'#ff831d'}
-];
-function websiteHost(url) {
-  try { return new URL(url).hostname.replace(/^www\./, '') } catch { return '' }
-}
-const existingHosts = new Set(businesses.map(item => websiteHost(item.url)));
-const data = businesses.concat(websiteTiles
-  .filter(item => !existingHosts.has(websiteHost(item.url)))
-  .map(item => ({...item, websiteOnly:true, tag:websiteHost(item.url)})));
+let {businesses: data, customers} = window.ownerCatalog;
 
 let i = 0;
 try {
@@ -24,15 +10,17 @@ function render() {
   const item = data[i];
   document.getElementById('count').textContent = (i + 1) + ' / ' + data.length;
   try { localStorage.setItem('kineticCard', i) } catch {}
-  if (item.websiteOnly) return;
   document.getElementById('businessCall').href = 'tel:' + item.phone;
   document.getElementById('businessEmail').href = 'mailto:' + item.email;
   for (const id of ['reviewName', 'detailName']) document.getElementById(id).textContent = item.name;
-  setHero(document.getElementById('reviewGlass'), item.logo.slice(0, 2));
-  const qr = document.getElementById('reviewQR');
-  qr.src = './' + item.qr;
-  qr.alt = 'Google review QR code for ' + item.name;
-  document.getElementById('reviewLink').href = item.review;
+  if (item.review) {
+    const reviewPanel = document.getElementById('reviewGlass');
+    setHero(reviewPanel, item.logo?.slice(0, 2), item.hero);
+    const qr = document.getElementById('reviewQR');
+    qr.src = './' + item.qr;
+    qr.alt = 'Google review QR code for ' + item.name;
+    document.getElementById('reviewLink').href = item.review;
+  }
   document.getElementById('site').textContent = item.url;
 }
 function show(id){document.querySelector('main').dataset.view=id;for(let x of ['home','review','details'])document.getElementById(x).style.display=x===id?'block':'none'}async function copy(){try{await navigator.clipboard.writeText(data[i].url);alert('Copied')}catch{prompt('Copy website',data[i].url)}}async function share(){
@@ -48,22 +36,21 @@ function paintBusiness(item, panel, fields) {
   fields.name.textContent = item.name;
   fields.tag.textContent = item.tag;
   fields.businessWeb.href = item.url;
-  fields.businessWeb.classList.add('website-link');
   const img = fields.mark.querySelector('img');
-  img.hidden = !item.logo;
-  if (item.logo) img.src = './' + item.logo;
-  else img.removeAttribute('src');
+  const preview = Boolean(item.heroAlt);
+  img.src = preview ? item.hero : './' + item.logo;
+  img.alt = preview ? item.heroAlt : '';
+  panel.classList.toggle('brand-preview', preview);
   panel.style.setProperty('--accent', item.accent);
-  panel.classList.toggle('website-tile', Boolean(item.websiteOnly));
-  const cardActions = panel.querySelectorAll('.contact-row > :not(.website-link), .share-main, .review-action');
-  for (const action of cardActions) action.hidden = Boolean(item.websiteOnly);
-  if (item.websiteOnly) {
-    panel.classList.add('hero-glass');
-    panel.style.setProperty('--hero', item.hero ? 'url("./' + item.hero + '")' : 'linear-gradient(145deg,#182331,#0b1320)');
+  setHero(panel, item.logo?.slice(0, 2), item.hero);
+  fields.businessReview.hidden = !item.review;
+  fields.businessFeedback.hidden = !item.feedback;
+  if (item.feedback) fields.businessFeedback.href = item.feedback;
+  else fields.businessFeedback.removeAttribute('href');
+  if (preview) {
     fields.businessWeb.target = '_blank';
     fields.businessWeb.rel = 'noopener noreferrer';
   } else {
-    setHero(panel, item.logo.slice(0,2));
     fields.businessWeb.removeAttribute('target');
     fields.businessWeb.removeAttribute('rel');
   }
@@ -169,14 +156,18 @@ const mainViews=['home','review','details'].map(id=>document.getElementById(id))
 const customerStatus=document.getElementById('customerShareStatus');
 const customerReview=document.getElementById('customerReview');
 function customerPath(item){return '#owner/customer/'+item.id}
-for(const item of customers){
- const link=document.createElement('a');
- const logo=document.createElement('img');
- logo.src=item.logo;logo.alt='';
- link.className='btn';link.href=customerPath(item);
- link.append(logo,document.createTextNode(item.name));
- customerList.append(link);
+function renderDirectory() {
+ customerList.replaceChildren();
+ for(const item of customers){
+  const link=document.createElement('a');
+  const logo=document.createElement('img');
+  logo.src=item.logo;logo.alt='';
+  link.className='btn';link.href=customerPath(item);
+  link.append(logo,document.createTextNode(item.name));
+  customerList.append(link);
+ }
 }
+renderDirectory();
 let activeCustomer;
 const customerPanel=document.getElementById('customerGlass');
 const customerTrack=document.getElementById('customerTrack');
@@ -311,28 +302,23 @@ refreshButton.addEventListener('click',async()=>{
  refreshButton.disabled=true;
  refreshButton.setAttribute('aria-busy','true');
  refreshStatus.textContent='Refreshing…';
- const next=new URL(location.href);
- next.searchParams.set('refresh',String(Date.now()));
- try{
-   const [response]=await Promise.all([
-     fetch(next,{cache:'reload'}),
-     new Promise(resolve=>setTimeout(resolve,650))
-   ]);
-   if(!response.ok)throw new Error('Refresh failed');
-   await response.text();
-   location.replace(next.href);
- }catch{
-   refreshButton.disabled=false;
+ try {
+   const catalog = await window.refreshOwnerCards();
+   const selectedUrl = data[i]?.url;
+   data = catalog.businesses;
+   customers = catalog.customers;
+   window.ownerCatalog = catalog;
+   i = Math.max(0, data.findIndex(item => item.url === selectedUrl));
+   renderDirectory();
+   sync();
+   routeCustomer();
+   refreshStatus.textContent = 'Refreshed';
+   dismissStatus = setTimeout(() => { refreshStatus.textContent = ''; }, 3000);
+ } catch {
+   refreshStatus.textContent = 'Couldn’t refresh. Tap to retry.';
+ } finally {
+   refreshButton.disabled = false;
    refreshButton.removeAttribute('aria-busy');
-   refreshStatus.textContent='Couldn’t refresh. Tap to retry.';
  }
-});
-window.addEventListener('pageshow',()=>{
- const current=new URL(location.href);
- if(!current.searchParams.has('refresh'))return;
- current.searchParams.delete('refresh');
- history.replaceState(history.state,'',current.href);
- refreshStatus.textContent='Refreshed';
- dismissStatus=setTimeout(()=>{refreshStatus.textContent=''},3000);
 });
 enableGlassTraces();
